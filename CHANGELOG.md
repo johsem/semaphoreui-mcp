@@ -20,6 +20,8 @@ minor releases may change interfaces; release notes will identify migration step
 
 ### Changed
 
+- Updated uv in the container and CI installers to 0.13.10 for the ZIP archive
+  validation fix (GHSA-vjvj-3m3f-fgmm).
 - Require OpenTelemetry API 1.45.2 or newer for the trace-context parsing
   security fix in package installs as well as locked environments.
 - Added live Community smoke coverage for Semaphore v2.20.23 and documented
