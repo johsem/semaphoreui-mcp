@@ -10,7 +10,7 @@ keys, sensitive variables, or private task output.
 
 ## Development setup
 
-Use Python 3.13+ and [uv](https://docs.astral.sh/uv/). Fork the repository on GitHub,
+Use Python 3.13+ and [uv](https://docs.astral.sh/uv/) 0.13.10 or newer. Fork the repository on GitHub,
 clone your fork, and create a branch for the change:
 
 ```sh
