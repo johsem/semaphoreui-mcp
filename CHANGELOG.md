@@ -20,6 +20,8 @@ minor releases may change interfaces; release notes will identify migration step
 
 ### Changed
 
+- Updated uv in the container and CI installers to 0.13.13 for signed-URL
+  credential redaction and package-index authentication fixes.
 - Updated uv in the container and CI installers to 0.13.10 for the ZIP archive
   validation fix (GHSA-vjvj-3m3f-fgmm).
 - Require OpenTelemetry API 1.45.2 or newer for the trace-context parsing
