@@ -45,13 +45,32 @@ operations return errors independently; a missing newer route does not prevent
 other compatible tools from working. Report compatibility failures with the exact
 image/version, edition, affected tool, and sanitized request/error details.
 
+### Semaphore v2.20.26 compatibility
+
+The disposable Community smoke test passed on 2026-12-21 against
+[`semaphoreui/semaphore:v2.20.26`](https://github.com/semaphoreui/semaphore/releases/tag/v2.20.26).
+CI uses this image for the latest stable case. The upstream Swagger document,
+router and inventory model match v2.20.23, so the bundled catalogue is unchanged.
+
+Starting in [v2.20.25](https://github.com/semaphoreui/semaphore/releases/tag/v2.20.25),
+file inventories must use paths relative to their repository. With no inventory
+repository selected, Semaphore uses the task template's repository. Existing
+tasks with absolute inventory paths or paths outside the repository can fail
+after upgrading. Select a repository that contains the inventory and use a
+relative path such as `inventories/production.yml`. If Semaphore configures
+`dirs.repos`, the local repository must be inside that directory.
+
+Semaphore validates these paths during inventory updates and task preparation.
+The smoke test checks the core Community workflow with a static inventory.
+The file-inventory upgrade guidance comes from the
+[upstream validation and execution changes](https://github.com/semaphoreui/semaphore/compare/v2.20.23...v2.20.26).
+
 ### Semaphore v2.20.23 compatibility
 
 The disposable Community smoke test passed against
 [`semaphoreui/semaphore:v2.20.23`](https://github.com/semaphoreui/semaphore/releases/tag/v2.20.23)
 on 2026-11-16. It covered the authentication and core management workflow
-described above, including a local Ansible task and its output. CI also runs
-this image alongside the earlier compatibility cases.
+described above, including a local Ansible task and its output.
 
 The [v2.20.23 Swagger document](https://github.com/semaphoreui/semaphore/blob/v2.20.23/api-docs.yml)
 and [router](https://github.com/semaphoreui/semaphore/blob/v2.20.23/api/router.go)
