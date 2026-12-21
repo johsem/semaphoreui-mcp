@@ -267,8 +267,10 @@ MCP HTTP sessions. It does not implement per-user OAuth or a multi-tenant login.
 
 For a LAN or reverse-proxy deployment, set `MCP_HTTP_TOKEN` and add the public host
 to `MCP_ALLOWED_HOSTS`, for example `mcp.example.com`. Configure
-`MCP_ALLOWED_ORIGINS` if your client sends an Origin header. Terminate HTTPS at your
-reverse proxy before sending credentials across an untrusted network. Binding to
+`MCP_ALLOWED_ORIGINS` if your client sends an Origin header. In both allowlists,
+use `:*` to match numeric ports and list the bare host or origin separately
+if clients omit the port. Terminate HTTPS at your reverse proxy before sending
+credentials across an untrusted network. Binding to
 `0.0.0.0` or `::` requires a token even when the container port is published only
 on the host's loopback interface.
 

@@ -27,7 +27,8 @@ def test_network_listener_requires_token():
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("profile", ["full", "core"])
-async def test_http_auth_initialization_and_tool_execution(profile):
+@pytest.mark.parametrize("protocol_version", ["2025-06-18", "2025-11-25"])
+async def test_http_auth_initialization_and_tool_execution(profile, protocol_version):
   app = create_http_app(application(tool_profile=profile), token="mcp-secret")
   async with app.router.lifespan_context(app):
     async with httpx.AsyncClient(
@@ -38,7 +39,7 @@ async def test_http_auth_initialization_and_tool_execution(profile):
         "id": 1,
         "method": "initialize",
         "params": {
-          "protocolVersion": "2025-06-18",
+          "protocolVersion": protocol_version,
           "capabilities": {},
           "clientInfo": {"name": "pytest", "version": "1"},
         },
@@ -52,7 +53,8 @@ async def test_http_auth_initialization_and_tool_execution(profile):
       result = await client.post("/mcp", headers=headers, json=payload)
       assert result.status_code == 200, result.text
       assert result.json()["result"]["serverInfo"]["name"] == "semaphoreui-mcp"
-      headers["MCP-Protocol-Version"] = "2025-06-18"
+      assert result.json()["result"]["protocolVersion"] == protocol_version
+      headers["MCP-Protocol-Version"] = protocol_version
       result = await client.post(
         "/mcp",
         headers=headers,
