@@ -20,6 +20,8 @@ minor releases may change interfaces; release notes will identify migration step
 
 ### Changed
 
+- Update uv to 0.13.17 in Docker and CI to protect cached files during wheel
+  installation.
 - Updated uv in the container and CI installers to 0.13.13 for signed-URL
   credential redaction and package-index authentication fixes.
 - Updated uv in the container and CI installers to 0.13.10 for the ZIP archive
