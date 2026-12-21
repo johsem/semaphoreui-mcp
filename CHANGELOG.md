@@ -33,6 +33,8 @@ minor releases may change interfaces; release notes will identify migration step
   validation fix (GHSA-vjvj-3m3f-fgmm).
 - Raised the OpenTelemetry API minimum to 1.45.2 for the trace-context parsing
   security fix in package installs as well as locked environments.
+- Verify the core Community workflow on Semaphore v2.20.26 and document its
+  repository-relative file inventory requirement.
 - Added live Community smoke coverage for Semaphore v2.20.23 and documented
   the workflow route change outside that test.
 - Documented Semaphore v2.19.18's configurable login-session inactivity timeout
