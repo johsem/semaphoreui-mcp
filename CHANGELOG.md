@@ -22,11 +22,16 @@ minor releases may change interfaces; release notes will identify migration step
 
 - Update uv to 0.13.17 in Docker and CI to protect cached files during wheel
   installation.
+- Require MCP SDK 2.4 for stricter HTTP host and origin validation. Non-numeric
+  ports no longer match port wildcards.
+- Require patched Starlette and PyYAML releases for HTTP routing and YAML parser
+  fixes, and OpenTelemetry API 1.46.2 for bounded baggage parsing and logging.
+  This covers Starlette GHSA-r9ph-x68w-rx5r and PyYAML CVE-2026-142207.
 - Updated uv in the container and CI installers to 0.13.13 for signed-URL
   credential redaction and package-index authentication fixes.
 - Updated uv in the container and CI installers to 0.13.10 for the ZIP archive
   validation fix (GHSA-vjvj-3m3f-fgmm).
-- Require OpenTelemetry API 1.45.2 or newer for the trace-context parsing
+- Raised the OpenTelemetry API minimum to 1.45.2 for the trace-context parsing
   security fix in package installs as well as locked environments.
 - Added live Community smoke coverage for Semaphore v2.20.23 and documented
   the workflow route change outside that test.

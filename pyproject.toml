@@ -19,12 +19,12 @@ classifiers = [
   "Topic :: System :: Systems Administration",
 ]
 dependencies = [
-  "mcp>=2.3,<3",
-  "opentelemetry-api>=1.45.2",  # MCP trace context parsing fix (GHSA-mf5v-w3w3-f6cg)
+  "mcp>=2.4,<3",
+  "opentelemetry-api>=1.46.2",  # Bound trace and baggage header parsing
   "httpx>=0.28,<1",
-  "PyYAML>=6,<7",
+  "PyYAML>=6.0.5,<7",
   "jsonschema>=4.23,<5",
-  "starlette>=0.48,<2",
+  "starlette>=1.11.2,<2",
   "uvicorn>=0.35,<1",
 ]
 
