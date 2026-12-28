@@ -95,6 +95,40 @@ async def test_http_auth_initialization_and_tool_execution(profile, protocol_ver
 
 
 @pytest.mark.asyncio
+async def test_http_per_request_protocol_tool_execution():
+  app = create_http_app(application(tool_profile="core"), token="mcp-secret")
+  async with app.router.lifespan_context(app):
+    async with httpx.AsyncClient(
+      transport=httpx.ASGITransport(app=app), base_url="http://localhost:8000"
+    ) as client:
+      result = await client.post(
+        "/mcp",
+        headers={
+          "Authorization": "Bearer mcp-secret",
+          "Accept": "application/json, text/event-stream",
+          "MCP-Protocol-Version": "2026-07-28",
+          "Mcp-Method": "tools/call",
+          "Mcp-Name": "list_projects",
+        },
+        json={
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "tools/call",
+          "params": {
+            "name": "list_projects",
+            "arguments": {},
+            "_meta": {
+              "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+              "io.modelcontextprotocol/clientCapabilities": {},
+            },
+          },
+        },
+      )
+      assert result.status_code == 200, result.text
+      assert result.json()["result"]["structuredContent"] == {"data": []}
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("profile", ["full", "core"])
 async def test_stdio_subprocess_initialization_and_offline_resources(profile):
   from mcp.client.session import ClientSession
