@@ -24,6 +24,8 @@ minor releases may change interfaces; release notes will identify migration step
   reject duplicate wheel paths.
 - Update uv to 0.13.17 in Docker and CI to protect cached files during wheel
   installation.
+- Require MCP SDK 2.4.1 for bounded JSON decoding on the 2026-07-28
+  Streamable HTTP protocol.
 - Require MCP SDK 2.4 for stricter HTTP host and origin validation. Non-numeric
   ports no longer match port wildcards.
 - Require patched Starlette and PyYAML releases for HTTP routing and YAML parser
