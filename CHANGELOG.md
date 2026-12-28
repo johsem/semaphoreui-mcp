@@ -20,6 +20,8 @@ minor releases may change interfaces; release notes will identify migration step
 
 ### Changed
 
+- Use uv 0.14.0 in Docker and CI to enforce dependency download sizes and
+  reject duplicate wheel paths.
 - Update uv to 0.13.17 in Docker and CI to protect cached files during wheel
   installation.
 - Require MCP SDK 2.4 for stricter HTTP host and origin validation. Non-numeric

@@ -10,8 +10,8 @@ keys, sensitive variables, or private task output.
 
 ## Development setup
 
-Use Python 3.13+ and [uv](https://docs.astral.sh/uv/) 0.13.17 or newer. Fork the repository on GitHub,
-clone your fork, and create a branch for the change:
+Use Python 3.13+ and [uv](https://docs.astral.sh/uv/) 0.14.0 to match CI.
+Fork the repository on GitHub, clone your fork, and create a branch for the change:
 
 ```sh
 git clone https://github.com/YOUR-USERNAME/semaphoreui-mcp.git
@@ -19,6 +19,10 @@ cd semaphoreui-mcp
 git switch -c fix/describe-the-change
 uv sync --locked --group dev
 ```
+
+uv 0.14 uses system CA roots by default on macOS and Windows. If you use a
+private package index, check that it reports correct file sizes for locked
+distributions. See the [uv 0.14 release notes](https://github.com/astral-sh/uv/releases/tag/0.14.0).
 
 The unit and MCP transport tests use mocked upstream requests and local sessions.
 They do not need a Semaphore account or production credentials. The project uses
